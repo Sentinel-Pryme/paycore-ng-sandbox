@@ -1,0 +1,13 @@
+rule_id,jurisdiction,starts,ends,rate_bp,basis,review_status
+ITF2025,NG,2025-01-01,2025-12-31,100,gross accrual,simulation
+ITF2026,NG,2026-01-01,2026-12-31,100,gross accrual,simulation
+NHF2025,NG,2025-01-01,2025-12-31,250,elected gross,simulation
+NHF2026,NG,2026-01-01,2026-12-31,250,elected gross,simulation
+NSITF2025,NG,2025-01-01,2025-12-31,100,gross,simulation
+NSITF2026,NG,2026-01-01,2026-12-31,100,gross,simulation
+PAYE2025,NG,2025-01-01,2025-12-31,,estimate 2025,simulation
+PAYE2026,NG,2026-01-01,2026-12-31,,estimate 2026,simulation
+employer_pension2025,NG,2025-01-01,2025-12-31,1000,recurring,simulation
+employer_pension2026,NG,2026-01-01,2026-12-31,1000,recurring,simulation
+pension2025,NG,2025-01-01,2025-12-31,800,recurring,simulation
+pension2026,NG,2026-01-01,2026-12-31,800,recurring,simulation

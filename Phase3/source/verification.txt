@@ -1,0 +1,39 @@
+PASS database
+PASS relationships
+PASS company allocation
+PASS terms
+PASS 120 runs
+PASS coverage
+PASS recurring
+PASS events
+PASS loan ledger
+PASS recovery tie
+PASS journal
+PASS exports
+PASS approvers
+PASS exceptions
+PASS April starter
+PASS 2026 baseline
+PASS 2025 baseline
+PASS companies 5
+PASS components 9
+PASS contracts 500
+PASS decisions 480
+PASS elections 1000
+PASS employees 500
+PASS events 3972
+PASS exceptions 20
+PASS exports 120
+PASS journal 960
+PASS loans 119
+PASS monthly 120
+PASS openings 1000
+PASS payroll 11017
+PASS recoveries 905
+PASS rules 12
+PASS runs 120
+PASS staging 492
+PASS terms 654
+December [(487, 41843605161, 31813884961)]
+staging variance [(230263600,)]
+active [('Active', 481), ('Exited', 19)]

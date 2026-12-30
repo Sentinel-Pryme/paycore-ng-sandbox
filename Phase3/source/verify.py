@@ -1,0 +1,32 @@
+import sqlite3,os,csv
+from pathlib import Path
+os.chdir(Path(__file__).resolve().parent)
+db=sqlite3.connect('file:data/paycore.sqlite?mode=ro',uri=True)
+def q(s):return db.execute(s).fetchall()
+def check(label,sql,target=[]):
+ got=q(sql)
+ if got!=target:raise ValueError((label,got[:4]))
+ print('PASS',label)
+check('database','pragma integrity_check',[('ok',)])
+check('relationships','pragma foreign_key_check')
+check('company allocation','select company,count(*) from employees group by company order by company',[('AD',70),('AH',50),('AP',160),('AS',130),('HR',90)])
+check('terms','select a.emp from terms a join terms b on a.emp=b.emp and a.starts<b.starts and coalesce(a.ends,\'2999-01-01\')>=b.starts')
+check('120 runs','select count(*) from runs',[(120,)])
+check('coverage',"""select r.run,e.emp from runs r join employees e using(company) join contracts c using(emp) left join payroll p on p.run=r.run and p.emp=e.emp where (c.hired<=date(r.period,'+1 month','-1 day') and coalesce(c.last_paid,'2999-01-01')>=r.period)<>(p.emp is not null)""")
+check('recurring',"""select p.emp from payroll p join runs r using(run) left join terms t on t.emp=p.emp and t.starts<=date(r.period,'+1 month','-1 day') and coalesce(t.ends,'2999-01-01')>=r.period where t.emp is null or p.recurring<>round((t.basic+t.housing+t.transport+t.extra)*1.0*p.paid_days/strftime('%d',date(r.period,'+1 month','-1 day')))""")
+check('events',"""with v as (select emp,period,sum(units*rate) amt from events group by emp,period) select p.emp from payroll p join runs r using(run) left join v on v.emp=p.emp and v.period=r.period where p.variable_pay<>coalesce(amt,0)""")
+check('loan ledger','select loan_id from (select loan_id,principal-sum(amount) over(partition by loan_id order by run) as due,balance from recoveries join loans using(loan_id)) where due<>balance or due<0')
+check('recovery tie','select p.emp from payroll p left join recoveries x using(run,emp) where p.recovery<>coalesce(x.amount,0)')
+check('journal','select run from journal group by run having sum(debit)<>sum(credit)')
+check('exports','select run from payroll join exports using(run) group by run having sum(net)<>max(total_net)')
+check('approvers','select run from decisions group by run having count(distinct actor)<>4')
+check('exceptions','select issue,count(*) from exceptions group by issue order by issue',[(s,5) for s in ['Duplicate','Gross mismatch','Missing token','Net mismatch']])
+check('April starter',"select recurring from payroll where emp='HR005' and run='HR2026-04'",[(15000000,)])
+check('2026 baseline',"select distinct net from payroll where emp='AH001' and run like 'AH2026%'",[(35698000,)])
+check('2025 baseline',"select distinct net from payroll where emp='AH001' and run like 'AH2025%'",[(35584533,)])
+for f in sorted(Path('data').glob('*.csv')):
+ with f.open() as z:n=sum(1 for _ in csv.reader(z))-1
+ check(f.stem+' '+str(n),'select count(*) from '+f.stem,[(n,)])
+print('December',q("select sum(paid_staff),sum(gross),sum(net) from monthly where period='2026-12-01'"))
+print('staging variance',q('select sum(net_delta) from exceptions'))
+print('active',q('select status,count(*) from employees group by status'))

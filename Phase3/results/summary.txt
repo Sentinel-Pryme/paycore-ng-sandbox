@@ -1,0 +1,5 @@
+11017 employee months | 120 runs | 20 legacy payment issues | HOLD
+2025 5195 {'gross': '4225994564.93', 'net': '3235073676.02', 'paye': '629235384.30', 'refund_review': '0.00'}
+2026 5822 {'gross': '4762945619.49', 'net': '3611354029.85', 'paye': '697780607.79', 'refund_review': '79869.28'}
+2026-12 487 {'gross': '418436051.61', 'net': '317543049.67', 'paye': '62923177.83', 'refund_review': '0.00'}
+Original payment excess NGN 2302636.00

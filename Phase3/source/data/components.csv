@@ -1,0 +1,10 @@
+code,taxable,pensionable
+arrears,1,0
+basic,1,1
+bonus,1,0
+commission,1,0
+extra,1,1
+housing,1,1
+overtime,1,0
+transport,1,1
+unpaid_days,0,0
