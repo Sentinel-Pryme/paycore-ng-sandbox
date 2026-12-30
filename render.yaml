@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: paycore-ng-sandbox
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: PUBLIC_DEMO
+        value: "1"
+      - key: DEMO_PASSWORD
+        value: "PayCoreDemo2026!"
+      - key: PAYCORE_HOME
+        value: /tmp/paycore_home

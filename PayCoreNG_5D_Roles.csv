@@ -1,0 +1,10 @@
+Workspace,Username,Company scope,Key actions,Restriction
+HR,hr,Group,Import profile updates / propose basic salary / review payroll / route personnel cases,Cannot approve Finance or lock
+HR manager,hrlead,Assigned cases only,Review personnel and documentation cases,No payroll register
+Payroll,payroll,Group,Validate / resolve exceptions / issue statements / request corrections / lock signed runs,Cannot change basic pay or approve own run
+Finance,finance,Group,Approve or return payroll / compare bank draft / manage cost budget and remittance reference,No employee PDFs or bank signature
+Payment reviewer,checker,Matched schedules,Review proposed payment lines or return file,Cannot sign or lock
+Signatory,signer,Checked summaries,Read reviewer note / sign or return summary,No individual pay lines / cannot prepare or lock
+Audit,audit,ApexPay,Review controls and masked register / export evidence / raise finding,Cannot alter financial records
+Employee,ah001,Apex Holdings AH001 only,Personal pay / statements / profile / advance / pay query,No staff register or other employee records
+Employee,ap001,ApexPay AP001 only,Personal pay / statements / profile / advance / pay query,No staff register or other employee records

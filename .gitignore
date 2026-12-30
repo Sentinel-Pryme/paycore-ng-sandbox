@@ -1,0 +1,7 @@
+local/
+*.db
+demo-logins.txt
+__pycache__/
+*.pyc
+.venv/
+.env
